@@ -1,0 +1,360 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OV Vertrektijden",
+        "description": "Show the departures of a stop, a station or all stops around a location (such as your home). You can add more later.",
+        "menu_options": {
+          "stop": "A stop or station",
+          "station": "A train station",
+          "area": "All stops around a location"
+        }
+      },
+      "stop": {
+        "title": "Find a stop or station",
+        "description": "Search by name, with the town if you like (for example: Utrecht Jaarbeurszijde or Amersfoort station). Leave the field empty to see the stops near your home.",
+        "data": {
+          "search": "Stop or station"
+        }
+      },
+      "station": {
+        "title": "Find a train station",
+        "description": "Search a railway station by name, or leave the field empty to see the stations near your home. The buses and trams that stop at the station are included.",
+        "data": {
+          "search": "Station"
+        }
+      },
+      "pick": {
+        "title": "Choose the stop",
+        "description": "Stops with the same name that lie close together count as one stop, with all their platforms. A station includes the buses and trams that stop there.",
+        "data": {
+          "stop": "Stop or station"
+        }
+      },
+      "modes": {
+        "title": "Kinds of transport",
+        "description": "Departures from {name} are shown for the kinds of transport ticked here. Untick the ones you do not want to see.",
+        "data": {
+          "enabled_modes": "Show"
+        }
+      },
+      "api_key": {
+        "title": "NS API key",
+        "description": "Train times come from NS and need a free API key: sign up at the NS API portal ({portal_url}), subscribe to the product Ns-App, and copy the primary key from your profile. Leave the field empty to show {name} without trains.",
+        "data": {
+          "api_key": "NS API key"
+        }
+      },
+      "area": {
+        "title": "Stops around a location",
+        "description": "Choose the location and the range on the map. The departures of all stops in the range are shown together.",
+        "data": {
+          "name": "Name",
+          "location": "Location and range"
+        }
+      },
+      "area_stops": {
+        "title": "Stops in {name}",
+        "description": "These stops lie in the range. Untick the ones you do not use. A bus or train that calls at several of them is shown once, at the stop nearest the location.",
+        "data": {
+          "stops": "Stops",
+          "enabled_modes": "Show"
+        }
+      }
+    },
+    "progress": {
+      "load_stops": "Loading the list of all stops from NDOV Loket. This takes about a minute and is needed at most once a week."
+    },
+    "error": {
+      "no_results": "No stop found with these words. Try fewer or other words.",
+      "nothing_nearby": "There are no stops within 2 km of your home. Search by name instead.",
+      "no_station": "No railway station found. Try other words.",
+      "nothing_in_area": "There are no stops in this range. Make the range larger or move the location.",
+      "no_stops_chosen": "Tick at least one stop.",
+      "no_modes_chosen": "Tick at least one kind of transport.",
+      "invalid_api_key": "NS did not accept this API key. Copy the primary key of your Ns-App subscription.",
+      "cannot_connect": "The NS API could not be reached. Try again later.",
+      "key_required": "This station only has trains, so it needs an NS API key."
+    },
+    "abort": {
+      "already_configured": "This stop has already been added.",
+      "cannot_connect": "The list of stops could not be loaded from NDOV Loket. Try again later.",
+      "single_instance_allowed": "OV Vertrektijden is already set up. Add more stops, stations or areas on its page."
+    }
+  },
+  "config_subentries": {
+    "stop": {
+      "initiate_flow": {
+        "user": "Add stop or station",
+        "reconfigure": "Change"
+      },
+      "entry_type": "Stop",
+      "step": {
+        "stop": {
+          "title": "Find a stop or station",
+          "description": "Search by name, with the town if you like (for example: Utrecht Jaarbeurszijde or Amersfoort station). Leave the field empty to see the stops near your home.",
+          "data": {
+            "search": "Stop or station"
+          }
+        },
+        "station": {
+          "title": "Find a train station",
+          "description": "Search a railway station by name, or leave the field empty to see the stations near your home. The buses and trams that stop at the station are included.",
+          "data": {
+            "search": "Station"
+          }
+        },
+        "pick": {
+          "title": "Choose the stop",
+          "description": "Stops with the same name that lie close together count as one stop, with all their platforms. A station includes the buses and trams that stop there.",
+          "data": {
+            "stop": "Stop or station"
+          }
+        },
+        "modes": {
+          "title": "Kinds of transport",
+          "description": "Departures from {name} are shown for the kinds of transport ticked here. Untick the ones you do not want to see.",
+          "data": {
+            "enabled_modes": "Show"
+          }
+        },
+        "api_key": {
+          "title": "NS API key",
+          "description": "Train times come from NS and need a free API key: sign up at the NS API portal ({portal_url}), subscribe to the product Ns-App, and copy the primary key from your profile. Leave the field empty to show {name} without trains.",
+          "data": {
+            "api_key": "NS API key"
+          }
+        },
+        "area": {
+          "title": "Stops around a location",
+          "description": "Choose the location and the range on the map. The departures of all stops in the range are shown together.",
+          "data": {
+            "name": "Name",
+            "location": "Location and range"
+          }
+        },
+        "area_stops": {
+          "title": "Stops in {name}",
+          "description": "These stops lie in the range. Untick the ones you do not use. A bus or train that calls at several of them is shown once, at the stop nearest the location.",
+          "data": {
+            "stops": "Stops",
+            "enabled_modes": "Show"
+          }
+        }
+      },
+      "progress": {
+        "load_stops": "Loading the list of all stops from NDOV Loket. This takes about a minute and is needed at most once a week."
+      },
+      "error": {
+        "no_results": "No stop found with these words. Try fewer or other words.",
+        "nothing_nearby": "There are no stops within 2 km of your home. Search by name instead.",
+        "no_station": "No railway station found. Try other words.",
+        "nothing_in_area": "There are no stops in this range. Make the range larger or move the location.",
+        "no_stops_chosen": "Tick at least one stop.",
+        "no_modes_chosen": "Tick at least one kind of transport.",
+        "invalid_api_key": "NS did not accept this API key. Copy the primary key of your Ns-App subscription.",
+        "cannot_connect": "The NS API could not be reached. Try again later.",
+        "key_required": "This station only has trains, so it needs an NS API key."
+      },
+      "abort": {
+        "already_configured": "This stop has already been added.",
+        "cannot_connect": "The list of stops could not be loaded from NDOV Loket. Try again later.",
+        "stop_gone": "This stop is no longer in the stop register of NDOV Loket.",
+        "reconfigure_successful": "The changes have been saved."
+      }
+    },
+    "station": {
+      "initiate_flow": {
+        "user": "Add train station",
+        "reconfigure": "Change"
+      },
+      "entry_type": "Train station",
+      "step": {
+        "stop": {
+          "title": "Find a stop or station",
+          "description": "Search by name, with the town if you like (for example: Utrecht Jaarbeurszijde or Amersfoort station). Leave the field empty to see the stops near your home.",
+          "data": {
+            "search": "Stop or station"
+          }
+        },
+        "station": {
+          "title": "Find a train station",
+          "description": "Search a railway station by name, or leave the field empty to see the stations near your home. The buses and trams that stop at the station are included.",
+          "data": {
+            "search": "Station"
+          }
+        },
+        "pick": {
+          "title": "Choose the stop",
+          "description": "Stops with the same name that lie close together count as one stop, with all their platforms. A station includes the buses and trams that stop there.",
+          "data": {
+            "stop": "Stop or station"
+          }
+        },
+        "modes": {
+          "title": "Kinds of transport",
+          "description": "Departures from {name} are shown for the kinds of transport ticked here. Untick the ones you do not want to see.",
+          "data": {
+            "enabled_modes": "Show"
+          }
+        },
+        "api_key": {
+          "title": "NS API key",
+          "description": "Train times come from NS and need a free API key: sign up at the NS API portal ({portal_url}), subscribe to the product Ns-App, and copy the primary key from your profile. Leave the field empty to show {name} without trains.",
+          "data": {
+            "api_key": "NS API key"
+          }
+        },
+        "area": {
+          "title": "Stops around a location",
+          "description": "Choose the location and the range on the map. The departures of all stops in the range are shown together.",
+          "data": {
+            "name": "Name",
+            "location": "Location and range"
+          }
+        },
+        "area_stops": {
+          "title": "Stops in {name}",
+          "description": "These stops lie in the range. Untick the ones you do not use. A bus or train that calls at several of them is shown once, at the stop nearest the location.",
+          "data": {
+            "stops": "Stops",
+            "enabled_modes": "Show"
+          }
+        }
+      },
+      "progress": {
+        "load_stops": "Loading the list of all stops from NDOV Loket. This takes about a minute and is needed at most once a week."
+      },
+      "error": {
+        "no_results": "No stop found with these words. Try fewer or other words.",
+        "nothing_nearby": "There are no stops within 2 km of your home. Search by name instead.",
+        "no_station": "No railway station found. Try other words.",
+        "nothing_in_area": "There are no stops in this range. Make the range larger or move the location.",
+        "no_stops_chosen": "Tick at least one stop.",
+        "no_modes_chosen": "Tick at least one kind of transport.",
+        "invalid_api_key": "NS did not accept this API key. Copy the primary key of your Ns-App subscription.",
+        "cannot_connect": "The NS API could not be reached. Try again later.",
+        "key_required": "This station only has trains, so it needs an NS API key."
+      },
+      "abort": {
+        "already_configured": "This stop has already been added.",
+        "cannot_connect": "The list of stops could not be loaded from NDOV Loket. Try again later.",
+        "stop_gone": "This stop is no longer in the stop register of NDOV Loket.",
+        "reconfigure_successful": "The changes have been saved."
+      }
+    },
+    "area": {
+      "initiate_flow": {
+        "user": "Add area",
+        "reconfigure": "Change"
+      },
+      "entry_type": "Area",
+      "step": {
+        "stop": {
+          "title": "Find a stop or station",
+          "description": "Search by name, with the town if you like (for example: Utrecht Jaarbeurszijde or Amersfoort station). Leave the field empty to see the stops near your home.",
+          "data": {
+            "search": "Stop or station"
+          }
+        },
+        "station": {
+          "title": "Find a train station",
+          "description": "Search a railway station by name, or leave the field empty to see the stations near your home. The buses and trams that stop at the station are included.",
+          "data": {
+            "search": "Station"
+          }
+        },
+        "pick": {
+          "title": "Choose the stop",
+          "description": "Stops with the same name that lie close together count as one stop, with all their platforms. A station includes the buses and trams that stop there.",
+          "data": {
+            "stop": "Stop or station"
+          }
+        },
+        "modes": {
+          "title": "Kinds of transport",
+          "description": "Departures from {name} are shown for the kinds of transport ticked here. Untick the ones you do not want to see.",
+          "data": {
+            "enabled_modes": "Show"
+          }
+        },
+        "api_key": {
+          "title": "NS API key",
+          "description": "Train times come from NS and need a free API key: sign up at the NS API portal ({portal_url}), subscribe to the product Ns-App, and copy the primary key from your profile. Leave the field empty to show {name} without trains.",
+          "data": {
+            "api_key": "NS API key"
+          }
+        },
+        "area": {
+          "title": "Stops around a location",
+          "description": "Choose the location and the range on the map. The departures of all stops in the range are shown together.",
+          "data": {
+            "name": "Name",
+            "location": "Location and range"
+          }
+        },
+        "area_stops": {
+          "title": "Stops in {name}",
+          "description": "These stops lie in the range. Untick the ones you do not use. A bus or train that calls at several of them is shown once, at the stop nearest the location.",
+          "data": {
+            "stops": "Stops",
+            "enabled_modes": "Show"
+          }
+        }
+      },
+      "progress": {
+        "load_stops": "Loading the list of all stops from NDOV Loket. This takes about a minute and is needed at most once a week."
+      },
+      "error": {
+        "no_results": "No stop found with these words. Try fewer or other words.",
+        "nothing_nearby": "There are no stops within 2 km of your home. Search by name instead.",
+        "no_station": "No railway station found. Try other words.",
+        "nothing_in_area": "There are no stops in this range. Make the range larger or move the location.",
+        "no_stops_chosen": "Tick at least one stop.",
+        "no_modes_chosen": "Tick at least one kind of transport.",
+        "invalid_api_key": "NS did not accept this API key. Copy the primary key of your Ns-App subscription.",
+        "cannot_connect": "The NS API could not be reached. Try again later.",
+        "key_required": "This station only has trains, so it needs an NS API key."
+      },
+      "abort": {
+        "already_configured": "This stop has already been added.",
+        "cannot_connect": "The list of stops could not be loaded from NDOV Loket. Try again later.",
+        "stop_gone": "This stop is no longer in the stop register of NDOV Loket.",
+        "reconfigure_successful": "The changes have been saved."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NS API key",
+        "description": "Only needed for trains. The key is free: sign up at the NS API portal ({portal_url}), subscribe to the product Ns-App, and copy the primary key from your profile. Leave the field empty to remove the key.",
+        "data": {
+          "api_key": "NS API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "NS did not accept this API key. Copy the primary key of your Ns-App subscription.",
+      "cannot_connect": "The NS API could not be reached. Try again later."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "train": "Train",
+        "bus": "Bus",
+        "tram": "Tram",
+        "metro": "Metro",
+        "ferry": "Ferry"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "departures": {
+        "name": "Departures"
+      }
+    }
+  }
+}

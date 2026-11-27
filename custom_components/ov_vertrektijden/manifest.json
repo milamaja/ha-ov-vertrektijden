@@ -1,0 +1,14 @@
+{
+  "domain": "ov_vertrektijden",
+  "name": "OV Vertrektijden",
+  "codeowners": ["@milamaja"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "lovelace"],
+  "documentation": "https://github.com/milamaja/ha-ov-vertrektijden",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/milamaja/ha-ov-vertrektijden/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.1"
+}

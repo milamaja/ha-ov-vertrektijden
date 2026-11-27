@@ -1,0 +1,360 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OV Vertrektijden",
+        "description": "Toon de vertrektijden van een halte, een station of alle haltes rond een locatie (zoals je huis). Later kun je er meer toevoegen.",
+        "menu_options": {
+          "stop": "Een halte of station",
+          "station": "Een treinstation",
+          "area": "Alle haltes rond een locatie"
+        }
+      },
+      "stop": {
+        "title": "Halte of station zoeken",
+        "description": "Zoek op naam, eventueel met de plaats erbij (bijvoorbeeld: Utrecht Jaarbeurszijde of station Amersfoort). Laat het veld leeg om de haltes bij je huis te zien.",
+        "data": {
+          "search": "Halte of station"
+        }
+      },
+      "station": {
+        "title": "Treinstation zoeken",
+        "description": "Zoek een treinstation op naam, of laat het veld leeg om de stations bij je huis te zien. De bussen en trams die bij het station stoppen, komen erbij.",
+        "data": {
+          "search": "Station"
+        }
+      },
+      "pick": {
+        "title": "Kies de halte",
+        "description": "Haltes met dezelfde naam die dicht bij elkaar liggen tellen als één halte, met al hun perrons. Een station bevat ook de bussen en trams die daar stoppen.",
+        "data": {
+          "stop": "Halte of station"
+        }
+      },
+      "modes": {
+        "title": "Vervoer",
+        "description": "Van {name} worden de vertrektijden getoond van het vervoer dat hier is aangevinkt. Vink uit wat je niet wilt zien.",
+        "data": {
+          "enabled_modes": "Tonen"
+        }
+      },
+      "api_key": {
+        "title": "NS API-sleutel",
+        "description": "De treintijden komen van NS en hebben een gratis API-sleutel nodig: meld je aan op het NS API-portaal ({portal_url}), neem het product Ns-App en kopieer de primary key uit je profiel. Laat het veld leeg om {name} zonder treinen te tonen.",
+        "data": {
+          "api_key": "NS API-sleutel"
+        }
+      },
+      "area": {
+        "title": "Haltes rond een locatie",
+        "description": "Kies de locatie en het bereik op de kaart. De vertrektijden van alle haltes binnen het bereik worden samen getoond.",
+        "data": {
+          "name": "Naam",
+          "location": "Locatie en bereik"
+        }
+      },
+      "area_stops": {
+        "title": "Haltes in {name}",
+        "description": "Deze haltes liggen binnen het bereik. Vink de haltes uit die je niet gebruikt. Een bus of trein die bij meerdere ervan stopt, wordt één keer getoond, bij de halte die het dichtst bij de locatie ligt.",
+        "data": {
+          "stops": "Haltes",
+          "enabled_modes": "Tonen"
+        }
+      }
+    },
+    "progress": {
+      "load_stops": "De lijst met alle haltes wordt opgehaald bij NDOV Loket. Dit duurt ongeveer een minuut en is hooguit eens per week nodig."
+    },
+    "error": {
+      "no_results": "Geen halte gevonden met deze woorden. Probeer minder of andere woorden.",
+      "nothing_nearby": "Er zijn geen haltes binnen 2 km van je huis. Zoek dan op naam.",
+      "no_station": "Geen treinstation gevonden. Probeer andere woorden.",
+      "nothing_in_area": "Er liggen geen haltes binnen dit bereik. Maak het bereik groter of verplaats de locatie.",
+      "no_stops_chosen": "Vink minstens één halte aan.",
+      "no_modes_chosen": "Vink minstens één soort vervoer aan.",
+      "invalid_api_key": "NS accepteert deze API-sleutel niet. Kopieer de primary key van je Ns-App-abonnement.",
+      "cannot_connect": "De NS API is niet bereikbaar. Probeer het later opnieuw.",
+      "key_required": "Bij dit station stoppen alleen treinen, dus is een NS API-sleutel nodig."
+    },
+    "abort": {
+      "already_configured": "Deze halte is al toegevoegd.",
+      "cannot_connect": "De lijst met haltes kon niet worden opgehaald bij NDOV Loket. Probeer het later opnieuw.",
+      "single_instance_allowed": "OV Vertrektijden is al ingesteld. Voeg meer haltes, stations of gebieden toe op de pagina van de integratie."
+    }
+  },
+  "config_subentries": {
+    "stop": {
+      "initiate_flow": {
+        "user": "Halte of station toevoegen",
+        "reconfigure": "Wijzigen"
+      },
+      "entry_type": "Halte",
+      "step": {
+        "stop": {
+          "title": "Halte of station zoeken",
+          "description": "Zoek op naam, eventueel met de plaats erbij (bijvoorbeeld: Utrecht Jaarbeurszijde of station Amersfoort). Laat het veld leeg om de haltes bij je huis te zien.",
+          "data": {
+            "search": "Halte of station"
+          }
+        },
+        "station": {
+          "title": "Treinstation zoeken",
+          "description": "Zoek een treinstation op naam, of laat het veld leeg om de stations bij je huis te zien. De bussen en trams die bij het station stoppen, komen erbij.",
+          "data": {
+            "search": "Station"
+          }
+        },
+        "pick": {
+          "title": "Kies de halte",
+          "description": "Haltes met dezelfde naam die dicht bij elkaar liggen tellen als één halte, met al hun perrons. Een station bevat ook de bussen en trams die daar stoppen.",
+          "data": {
+            "stop": "Halte of station"
+          }
+        },
+        "modes": {
+          "title": "Vervoer",
+          "description": "Van {name} worden de vertrektijden getoond van het vervoer dat hier is aangevinkt. Vink uit wat je niet wilt zien.",
+          "data": {
+            "enabled_modes": "Tonen"
+          }
+        },
+        "api_key": {
+          "title": "NS API-sleutel",
+          "description": "De treintijden komen van NS en hebben een gratis API-sleutel nodig: meld je aan op het NS API-portaal ({portal_url}), neem het product Ns-App en kopieer de primary key uit je profiel. Laat het veld leeg om {name} zonder treinen te tonen.",
+          "data": {
+            "api_key": "NS API-sleutel"
+          }
+        },
+        "area": {
+          "title": "Haltes rond een locatie",
+          "description": "Kies de locatie en het bereik op de kaart. De vertrektijden van alle haltes binnen het bereik worden samen getoond.",
+          "data": {
+            "name": "Naam",
+            "location": "Locatie en bereik"
+          }
+        },
+        "area_stops": {
+          "title": "Haltes in {name}",
+          "description": "Deze haltes liggen binnen het bereik. Vink de haltes uit die je niet gebruikt. Een bus of trein die bij meerdere ervan stopt, wordt één keer getoond, bij de halte die het dichtst bij de locatie ligt.",
+          "data": {
+            "stops": "Haltes",
+            "enabled_modes": "Tonen"
+          }
+        }
+      },
+      "progress": {
+        "load_stops": "De lijst met alle haltes wordt opgehaald bij NDOV Loket. Dit duurt ongeveer een minuut en is hooguit eens per week nodig."
+      },
+      "error": {
+        "no_results": "Geen halte gevonden met deze woorden. Probeer minder of andere woorden.",
+        "nothing_nearby": "Er zijn geen haltes binnen 2 km van je huis. Zoek dan op naam.",
+        "no_station": "Geen treinstation gevonden. Probeer andere woorden.",
+        "nothing_in_area": "Er liggen geen haltes binnen dit bereik. Maak het bereik groter of verplaats de locatie.",
+        "no_stops_chosen": "Vink minstens één halte aan.",
+        "no_modes_chosen": "Vink minstens één soort vervoer aan.",
+        "invalid_api_key": "NS accepteert deze API-sleutel niet. Kopieer de primary key van je Ns-App-abonnement.",
+        "cannot_connect": "De NS API is niet bereikbaar. Probeer het later opnieuw.",
+        "key_required": "Bij dit station stoppen alleen treinen, dus is een NS API-sleutel nodig."
+      },
+      "abort": {
+        "already_configured": "Deze halte is al toegevoegd.",
+        "cannot_connect": "De lijst met haltes kon niet worden opgehaald bij NDOV Loket. Probeer het later opnieuw.",
+        "stop_gone": "Deze halte staat niet meer in het haltebestand van NDOV Loket.",
+        "reconfigure_successful": "De wijzigingen zijn opgeslagen."
+      }
+    },
+    "station": {
+      "initiate_flow": {
+        "user": "Treinstation toevoegen",
+        "reconfigure": "Wijzigen"
+      },
+      "entry_type": "Treinstation",
+      "step": {
+        "stop": {
+          "title": "Halte of station zoeken",
+          "description": "Zoek op naam, eventueel met de plaats erbij (bijvoorbeeld: Utrecht Jaarbeurszijde of station Amersfoort). Laat het veld leeg om de haltes bij je huis te zien.",
+          "data": {
+            "search": "Halte of station"
+          }
+        },
+        "station": {
+          "title": "Treinstation zoeken",
+          "description": "Zoek een treinstation op naam, of laat het veld leeg om de stations bij je huis te zien. De bussen en trams die bij het station stoppen, komen erbij.",
+          "data": {
+            "search": "Station"
+          }
+        },
+        "pick": {
+          "title": "Kies de halte",
+          "description": "Haltes met dezelfde naam die dicht bij elkaar liggen tellen als één halte, met al hun perrons. Een station bevat ook de bussen en trams die daar stoppen.",
+          "data": {
+            "stop": "Halte of station"
+          }
+        },
+        "modes": {
+          "title": "Vervoer",
+          "description": "Van {name} worden de vertrektijden getoond van het vervoer dat hier is aangevinkt. Vink uit wat je niet wilt zien.",
+          "data": {
+            "enabled_modes": "Tonen"
+          }
+        },
+        "api_key": {
+          "title": "NS API-sleutel",
+          "description": "De treintijden komen van NS en hebben een gratis API-sleutel nodig: meld je aan op het NS API-portaal ({portal_url}), neem het product Ns-App en kopieer de primary key uit je profiel. Laat het veld leeg om {name} zonder treinen te tonen.",
+          "data": {
+            "api_key": "NS API-sleutel"
+          }
+        },
+        "area": {
+          "title": "Haltes rond een locatie",
+          "description": "Kies de locatie en het bereik op de kaart. De vertrektijden van alle haltes binnen het bereik worden samen getoond.",
+          "data": {
+            "name": "Naam",
+            "location": "Locatie en bereik"
+          }
+        },
+        "area_stops": {
+          "title": "Haltes in {name}",
+          "description": "Deze haltes liggen binnen het bereik. Vink de haltes uit die je niet gebruikt. Een bus of trein die bij meerdere ervan stopt, wordt één keer getoond, bij de halte die het dichtst bij de locatie ligt.",
+          "data": {
+            "stops": "Haltes",
+            "enabled_modes": "Tonen"
+          }
+        }
+      },
+      "progress": {
+        "load_stops": "De lijst met alle haltes wordt opgehaald bij NDOV Loket. Dit duurt ongeveer een minuut en is hooguit eens per week nodig."
+      },
+      "error": {
+        "no_results": "Geen halte gevonden met deze woorden. Probeer minder of andere woorden.",
+        "nothing_nearby": "Er zijn geen haltes binnen 2 km van je huis. Zoek dan op naam.",
+        "no_station": "Geen treinstation gevonden. Probeer andere woorden.",
+        "nothing_in_area": "Er liggen geen haltes binnen dit bereik. Maak het bereik groter of verplaats de locatie.",
+        "no_stops_chosen": "Vink minstens één halte aan.",
+        "no_modes_chosen": "Vink minstens één soort vervoer aan.",
+        "invalid_api_key": "NS accepteert deze API-sleutel niet. Kopieer de primary key van je Ns-App-abonnement.",
+        "cannot_connect": "De NS API is niet bereikbaar. Probeer het later opnieuw.",
+        "key_required": "Bij dit station stoppen alleen treinen, dus is een NS API-sleutel nodig."
+      },
+      "abort": {
+        "already_configured": "Deze halte is al toegevoegd.",
+        "cannot_connect": "De lijst met haltes kon niet worden opgehaald bij NDOV Loket. Probeer het later opnieuw.",
+        "stop_gone": "Deze halte staat niet meer in het haltebestand van NDOV Loket.",
+        "reconfigure_successful": "De wijzigingen zijn opgeslagen."
+      }
+    },
+    "area": {
+      "initiate_flow": {
+        "user": "Gebied toevoegen",
+        "reconfigure": "Wijzigen"
+      },
+      "entry_type": "Gebied",
+      "step": {
+        "stop": {
+          "title": "Halte of station zoeken",
+          "description": "Zoek op naam, eventueel met de plaats erbij (bijvoorbeeld: Utrecht Jaarbeurszijde of station Amersfoort). Laat het veld leeg om de haltes bij je huis te zien.",
+          "data": {
+            "search": "Halte of station"
+          }
+        },
+        "station": {
+          "title": "Treinstation zoeken",
+          "description": "Zoek een treinstation op naam, of laat het veld leeg om de stations bij je huis te zien. De bussen en trams die bij het station stoppen, komen erbij.",
+          "data": {
+            "search": "Station"
+          }
+        },
+        "pick": {
+          "title": "Kies de halte",
+          "description": "Haltes met dezelfde naam die dicht bij elkaar liggen tellen als één halte, met al hun perrons. Een station bevat ook de bussen en trams die daar stoppen.",
+          "data": {
+            "stop": "Halte of station"
+          }
+        },
+        "modes": {
+          "title": "Vervoer",
+          "description": "Van {name} worden de vertrektijden getoond van het vervoer dat hier is aangevinkt. Vink uit wat je niet wilt zien.",
+          "data": {
+            "enabled_modes": "Tonen"
+          }
+        },
+        "api_key": {
+          "title": "NS API-sleutel",
+          "description": "De treintijden komen van NS en hebben een gratis API-sleutel nodig: meld je aan op het NS API-portaal ({portal_url}), neem het product Ns-App en kopieer de primary key uit je profiel. Laat het veld leeg om {name} zonder treinen te tonen.",
+          "data": {
+            "api_key": "NS API-sleutel"
+          }
+        },
+        "area": {
+          "title": "Haltes rond een locatie",
+          "description": "Kies de locatie en het bereik op de kaart. De vertrektijden van alle haltes binnen het bereik worden samen getoond.",
+          "data": {
+            "name": "Naam",
+            "location": "Locatie en bereik"
+          }
+        },
+        "area_stops": {
+          "title": "Haltes in {name}",
+          "description": "Deze haltes liggen binnen het bereik. Vink de haltes uit die je niet gebruikt. Een bus of trein die bij meerdere ervan stopt, wordt één keer getoond, bij de halte die het dichtst bij de locatie ligt.",
+          "data": {
+            "stops": "Haltes",
+            "enabled_modes": "Tonen"
+          }
+        }
+      },
+      "progress": {
+        "load_stops": "De lijst met alle haltes wordt opgehaald bij NDOV Loket. Dit duurt ongeveer een minuut en is hooguit eens per week nodig."
+      },
+      "error": {
+        "no_results": "Geen halte gevonden met deze woorden. Probeer minder of andere woorden.",
+        "nothing_nearby": "Er zijn geen haltes binnen 2 km van je huis. Zoek dan op naam.",
+        "no_station": "Geen treinstation gevonden. Probeer andere woorden.",
+        "nothing_in_area": "Er liggen geen haltes binnen dit bereik. Maak het bereik groter of verplaats de locatie.",
+        "no_stops_chosen": "Vink minstens één halte aan.",
+        "no_modes_chosen": "Vink minstens één soort vervoer aan.",
+        "invalid_api_key": "NS accepteert deze API-sleutel niet. Kopieer de primary key van je Ns-App-abonnement.",
+        "cannot_connect": "De NS API is niet bereikbaar. Probeer het later opnieuw.",
+        "key_required": "Bij dit station stoppen alleen treinen, dus is een NS API-sleutel nodig."
+      },
+      "abort": {
+        "already_configured": "Deze halte is al toegevoegd.",
+        "cannot_connect": "De lijst met haltes kon niet worden opgehaald bij NDOV Loket. Probeer het later opnieuw.",
+        "stop_gone": "Deze halte staat niet meer in het haltebestand van NDOV Loket.",
+        "reconfigure_successful": "De wijzigingen zijn opgeslagen."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NS API-sleutel",
+        "description": "Alleen nodig voor treinen. De sleutel is gratis: meld je aan op het NS API-portaal ({portal_url}), neem het product Ns-App en kopieer de primary key uit je profiel. Laat het veld leeg om de sleutel te verwijderen.",
+        "data": {
+          "api_key": "NS API-sleutel"
+        }
+      }
+    },
+    "error": {
+      "invalid_api_key": "NS accepteert deze API-sleutel niet. Kopieer de primary key van je Ns-App-abonnement.",
+      "cannot_connect": "De NS API is niet bereikbaar. Probeer het later opnieuw."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "train": "Trein",
+        "bus": "Bus",
+        "tram": "Tram",
+        "metro": "Metro",
+        "ferry": "Veerboot"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "departures": {
+        "name": "Vertrektijden"
+      }
+    }
+  }
+}
