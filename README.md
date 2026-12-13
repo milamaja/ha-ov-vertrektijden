@@ -12,7 +12,7 @@ OV Vertrektijden is an independent project. It is not made by, endorsed by, or a
 
 You can add:
 
-- **A stop or station.** Stops with the same name that lie close together count as one stop, with all their platforms: Utrecht CS Jaarbeurszijde, for example, is one stop with platforms C1 to C10 and D1 to D5. A train station includes the buses, trams and metros that stop there (the stops the Central Stop Register puts in the same place): Utrecht Centraal has trains, buses and trams.
+- **A stop or station.** Stops with the same name that lie close together count as one stop, with all their platforms: Utrecht CS Jaarbeurszijde, for example, is one stop with platforms C1 to C10 and D1 to D5. A train station includes the buses, trams and metros that stop there (the stops the Central Stop Register puts in the same place, and stops named after the station within 250 m, such as Haarlem Station Achterzijde): Utrecht Centraal has trains, buses and trams.
 - **An area:** all stops within a range around a location you choose on a map, such as your home. A bus or train that calls at several of these stops is shown once, at the stop nearest the location, and every departure shows which stop it leaves from.
 
 Every stop, station and area shows all its kinds of transport (train, bus, tram, metro, ferry) unless you switch some off: when adding it, or later with **Change**.

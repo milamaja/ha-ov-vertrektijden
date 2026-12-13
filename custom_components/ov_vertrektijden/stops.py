@@ -10,7 +10,9 @@ Entries in the list:
 - stops: stop places with the same name in the same town that lie close together
   (such as the separate bus platforms of one station) count as one stop;
 - stations: a railway station (UIC code, for the NS departures) together with the
-  bus, tram and metro stops that the CHB puts in the same place.
+  bus, tram and metro stops that the CHB puts in the same place, and the stops
+  named after the station that it puts in no place (such as "Haarlem Station
+  Achterzijde" behind the station).
 
 The list is built only while a stop is being added, and kept for a week.
 """
@@ -43,13 +45,15 @@ NS = "{http://bison.connekt.nl/tmi8/chb/msg}"
 STORAGE_VERSION = 1
 # Stop places of one stop may lie this far apart (a station's bus platforms).
 MERGE_DISTANCE_KM = 0.5
+# A stop named "Station ..." in no CHB place belongs to a railway station this close by.
+STATION_STOP_DISTANCE_KM = 0.25
 
 # One entry in the list: [key, name, town, latitude, longitude, modes, quays, UIC code], where
 # quays is a list of [timing point code, platform] (platform "" when there is none) and the
 # UIC code is "" for a stop without trains.
 KEY, NAME, TOWN, LAT, LON, MODES, QUAYS, UIC = range(8)
 # Bumped when the stored list changes shape; an older list is rebuilt.
-LIST_FORMAT = 3
+LIST_FORMAT = 4
 # The CHB's transport modes in our words.
 CHB_MODES = {"rail": "train"}
 
@@ -180,13 +184,22 @@ def build_stop_list(chb_gz: bytes, psa_gz: bytes, served: set[str]) -> list[list
                 sum(p["lat"] for p in cluster) / len(cluster), sum(p["lon"] for p in cluster) / len(cluster),
                 {m for p in cluster for m in p["modes"]}, [q for p in cluster for q in p["quays"]], "",
             ))
-    # Stations: a railway station with the stops in its place.
+    # Stations: a railway station with the stops in its place, and the stops named
+    # "Station ..." in no place close by in the same town.
     by_place: dict[str, list[dict[str, Any]]] = {}
+    unplaced: list[dict[str, Any]] = []
     for place in places:
         if place["place"]:
             by_place.setdefault(place["place"], []).append(place)
+        elif "station" in _norm(place["name"]).split():
+            unplaced.append(place)
     for rail in rails:
-        members = by_place.get(rail["place"], []) if rail["place"] else []
+        members = list(by_place.get(rail["place"], [])) if rail["place"] else []
+        members += [
+            p for p in unplaced
+            if _norm(p["town"]) == _norm(rail["town"])
+            and distance_km(rail["lat"], rail["lon"], p["lat"], p["lon"]) <= STATION_STOP_DISTANCE_KM
+        ]
         entries.append(_entry(
             rail["place"] or rail["code"], rail["name"], rail["town"], rail["lat"], rail["lon"],
             {"train"} | {m for p in members for m in p["modes"]}, [q for p in members for q in p["quays"]], rail["uic"],

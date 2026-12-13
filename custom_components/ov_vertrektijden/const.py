@@ -5,7 +5,7 @@ from datetime import timedelta
 
 DOMAIN = "ov_vertrektijden"
 NAME = "OV Vertrektijden"
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 
 SUBENTRY_STOP = "stop"
 SUBENTRY_AREA = "area"
