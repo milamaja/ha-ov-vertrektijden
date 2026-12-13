@@ -19,7 +19,7 @@ Every stop, station and area shows all its kinds of transport (train, bus, tram,
 
 For each of them you get:
 
-- A **Departures** sensor with the time of the next departure. Its `departures` attribute lists the coming departures (up to 20, about the next 90 minutes) with line (or train type), destination, transport type, operator, planned and expected time, delay in minutes, whether the trip is cancelled, whether the time is live, the platform or track (and for trains whether the track changed), and in an area the stop.
+- A **Departures** sensor with the time of the next departure. Its `departures` attribute lists the coming departures (up to 20, about the next 90 minutes) with line (for trains the NS line number such as IC36 or S66, or the train type for a train without one), train type (`category`, trains only), destination, transport type, operator, planned and expected time, delay in minutes, whether the trip is cancelled, whether the time is live, the platform or track (and for trains whether the track changed), and in an area the stop.
 - An **OV Vertrektijden card** for your dashboard. It shows the line, the destination, the platform or track (only where there are platforms), or in an area the stop, and the departure time. A delayed departure shows the planned time struck through next to the expected time in red; a changed track is shown in red; a cancelled departure is struck through. The card is installed together with the integration, no separate download, and is set up with the visual card editor: choose the stop, a title if you like, and how many departures to show.
 - Its own integration icon (Home Assistant 2026.3 and newer).
 

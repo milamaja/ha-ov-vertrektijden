@@ -149,8 +149,10 @@ def _ns_time(value: str | None) -> datetime | None:
 def ns_departures(data: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
     """The coming train departures in the same shape as the other departures.
 
-    line = the train type (IC, SPR, ...), platform = the track (the changed one when
-    it changed, with platform_changed set).
+    line = the train's line number (IC36, S66, ...; NS shows it first since the
+    timetable of 13 December 2026), or the train type (IC, SPR, ...) for a train
+    without one; category = the train type; platform = the track (the changed one
+    when it changed, with platform_changed set).
     """
     result: list[tuple[datetime, dict[str, Any]]] = []
     for d in (data.get("payload") or {}).get("departures") or []:
@@ -168,8 +170,10 @@ def ns_departures(data: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
         product = d.get("product") or {}
         planned_track = d.get("plannedTrack") or ""
         track = d.get("actualTrack") or planned_track
+        category = d.get("trainCategory") or product.get("categoryCode") or ""
         result.append((when, {
-            "line": d.get("trainCategory") or product.get("categoryCode") or "",
+            "line": product.get("lineNumber") or category,
+            "category": category,
             "destination": d.get("direction") or "",
             "type": "train",
             "operator": product.get("operatorName") or product.get("operatorCode") or "",

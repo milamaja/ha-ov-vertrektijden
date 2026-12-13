@@ -1,6 +1,6 @@
 /* OV Vertrektijden card: the coming departures of one stop, served by the
  * ov_vertrektijden integration (https://github.com/milamaja/ha-ov-vertrektijden). */
-const CARD_VERSION = "1.0.1";
+const CARD_VERSION = "1.1.2";
 const DOMAIN = "ov_vertrektijden";
 const DEFAULT_COUNT = 6;
 
